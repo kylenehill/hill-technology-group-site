@@ -6,116 +6,179 @@
   <title>Hill Technology Group | Data, Automation & Operational Excellence</title>
   <meta name="description" content="Turn better data and smarter systems into measurable business outcomes. Hill Technology Group delivers analytics, automation, and operational optimization." />
   <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EHT%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--accent:#2563eb;--accent-dark:#1d4ed8;--accent-soft:#dbeafe;--white:#fff;--text:#0f172a;--text-soft:#475569;--line:#e2e8f0;--shadow:0 12px 35px rgba(15,23,42,.12);--shadow-strong:0 20px 60px rgba(15,23,42,.18);--max:1120px;--radius:18px}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:#f8fafc}
-    .container{width:min(100% - 2rem,var(--max));margin:0 auto}
-    .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(226,232,240,.85)}
-    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between}
-    .nav-links{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
-    .nav-links a{display:flex;align-items:center}
-    .nav-links .btn{margin-left:0.5rem}
-    .brand{display:flex;align-items:center;gap:.9rem;font-weight:800}
-    .brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;box-shadow:var(--shadow)}
-    .nav-links{display:flex;gap:1.25rem;flex-wrap:wrap}
-    .nav-links a{font-weight:600;color:#334155}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:.95rem 1.25rem;border-radius:999px;font-weight:700;border:1px solid transparent}
-    .btn-primary{background:var(--accent);color:#ffffff !important;box-shadow:var(--shadow)}
-    .btn-primary *{color:#ffffff !important}
-    .btn-primary a{color:#ffffff}
-    .btn-secondary{background:#fff;border-color:var(--line)}
+    :root{
+      --accent:#2563eb;--accent-dark:#1d4ed8;--accent-soft:#dbeafe;--ink:#0f172a;--text:#1e293b;--text-soft:#475569;--muted:#64748b;
+      --line:#e2e8f0;--bg:#f8fafc;--card:#fff;--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+      --shadow-strong:0 24px 60px rgba(15,23,42,.18);--max:1160px;--radius:18px;--tipfair:#1f6f5c;--tipfair-soft:#e9f4f0
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+    img,svg{display:block}
+    .container{width:min(100% - 2.5rem,var(--max));margin:0 auto}
+    h1,h2,h3{margin:0 0 .75rem;line-height:1.12;letter-spacing:-.025em;color:var(--ink)}
+    h2{font-size:clamp(1.9rem,3.4vw,2.6rem)}
+    h3{font-size:1.15rem;letter-spacing:-.01em}
+    p{margin:0 0 1rem}
 
-    .hero{padding:5.5rem 0 4.5rem;background:radial-gradient(circle at top right,rgba(37,99,235,.16),transparent 28%),linear-gradient(180deg,#fff 0%,#eff6ff 100%)}
-    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
-    .eyebrow{display:inline-block;padding:.45rem .8rem;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:.9rem;margin-bottom:1rem}
-    h1,h2,h3{margin:0 0 1rem;line-height:1.1;letter-spacing:-.03em}
-    h1{font-size:clamp(2.6rem,5vw,4.6rem);max-width:11ch}
-    .hero-lead{font-size:1.12rem;color:var(--text-soft);max-width:60ch;margin:0 0 1.25rem}
-    .hero-actions{display:flex;gap:.9rem;margin-bottom:.75rem}
-    .hero-subnote{font-size:.95rem;color:#64748b;margin:0 0 1.25rem}
+    /* nav */
+    .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid rgba(226,232,240,.9)}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;font-size:1.05rem}
+    .brand-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;font-size:.9rem;font-weight:800;box-shadow:0 6px 16px rgba(37,99,235,.35)}
+    .nav-links{display:flex;align-items:center;gap:.35rem}
+    .nav-links a:not(.btn){font-weight:600;font-size:.95rem;color:#334155;padding:.5rem .75rem;border-radius:10px}
+    .nav-links a:not(.btn):hover{background:#f1f5f9;color:var(--ink)}
+    .nav-links .btn{margin-left:.5rem}
 
-    .hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
-    .hero-chip{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:1.05rem;border-radius:16px;background:#fff;border:1px solid rgba(226,232,240,.9);box-shadow:var(--shadow);font-weight:600;text-align:center}
+    /* buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s,transform .15s,box-shadow .15s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+    .btn-primary:hover{background:var(--accent-dark)}
+    .btn-secondary{background:#fff;border-color:var(--line);color:var(--ink)}
+    .btn-secondary:hover{border-color:#cbd5e1}
+    .btn-sm{padding:.6rem 1rem;font-size:.92rem}
 
-    .hero-panel{padding:1.6rem;background:linear-gradient(180deg,#0f172a 0%,#111827 100%);color:#fff;border-radius:28px;box-shadow:var(--shadow-strong)}
+    /* hero */
+    .hero{padding:5.5rem 0 5rem;background:radial-gradient(900px 420px at 85% -10%,rgba(37,99,235,.16),transparent 60%),linear-gradient(180deg,#fff 0%,#eff6ff 100%);border-bottom:1px solid var(--line)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:.85rem;margin-bottom:1.25rem}
+    h1{font-size:clamp(2.5rem,5.2vw,4.4rem);max-width:12ch;letter-spacing:-.035em}
+    .hero-lead{font-size:1.15rem;color:var(--text-soft);max-width:56ch;margin:0 0 1.75rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+    .hero-subnote{font-size:.95rem;color:var(--muted);margin:0 0 2rem}
+    .hero-points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+    .hero-chip{display:flex;align-items:center;gap:.65rem;padding:.9rem 1rem;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-weight:600;font-size:.95rem;color:var(--ink)}
+    .icon{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-dark)}
+    .icon svg{width:18px;height:18px}
+
+    .hero-panel{padding:2rem;background:linear-gradient(180deg,#0f172a 0%,#111827 100%);color:#fff;border-radius:26px;box-shadow:var(--shadow-strong)}
+    .hero-panel h2{color:#fff;font-size:1.6rem}
     .hero-panel p{color:#cbd5e1}
-    .mini{display:grid;gap:1.1rem;margin-top:1.25rem}
-    .stat-card{padding:1.2rem;background:rgba(255,255,255,.06);border-radius:16px}
-    .stat-card strong{display:block;margin-bottom:.4rem}
+    .mini{display:grid;gap:.85rem;margin-top:1.25rem}
+    .stat-card{display:flex;gap:.9rem;align-items:flex-start;padding:1.1rem 1.15rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:16px}
+    .stat-card .dot{width:10px;height:10px;border-radius:50%;background:#60a5fa;margin-top:.45rem;flex:none;box-shadow:0 0 0 4px rgba(96,165,250,.18)}
+    .stat-card strong{display:block;margin-bottom:.15rem}
     .stat-card span{display:block;color:#cbd5e1;line-height:1.5}
 
-    section{padding:4.5rem 0}
-    .section-head{max-width:800px;margin:0 auto 1.5rem;text-align:center}
-    .section-head p{color:var(--text-soft)}
-
+    /* sections */
+    section{padding:5.5rem 0}
+    .section-head{max-width:760px;margin:0 auto 2.5rem;text-align:center}
+    .section-head p{color:var(--text-soft);font-size:1.08rem;margin:0}
+    .kicker{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+    .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
     .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
-    .card{padding:1.5rem;background:#fff;border:1px solid rgba(226,232,240,.9);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card{padding:1.75rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card p{color:var(--text-soft);margin:0}
+    .card .icon{margin-bottom:1.1rem;width:42px;height:42px;border-radius:12px}
+    .card .icon svg{width:22px;height:22px}
+    .outcome{border-top:3px solid var(--accent)}
+    .process-step-number{width:40px;height:40px;border-radius:999px;background:var(--accent);display:grid;place-items:center;font-weight:800;color:#fff;margin-bottom:1rem;box-shadow:0 6px 14px rgba(37,99,235,.3)}
 
-    .process-step-number{width:36px;height:36px;border-radius:999px;background:var(--accent-soft);display:grid;place-items:center;font-weight:800;color:var(--accent-dark);margin-bottom:.6rem}
+    /* product: TipFair */
+    .product{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;background:linear-gradient(160deg,#1f6f5c 0%,#185a4b 55%,#123f35 100%);color:#fff;border-radius:28px;padding:3rem;box-shadow:var(--shadow-strong);overflow:hidden}
+    .product h2{color:#fff}
+    .product p{color:#d5ebe4;font-size:1.08rem}
+    .product .kicker{color:#f2a541}
+    .tf-logo{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.35rem;margin-bottom:1rem}
+    .tf-mark{width:32px;height:32px;border-radius:9px;background:#fff;position:relative}
+    .tf-mark:before,.tf-mark:after{content:"";position:absolute;bottom:8px;width:6px;border-radius:3px}
+    .tf-mark:before{left:9px;height:10px;background:var(--tipfair)}.tf-mark:after{left:17px;height:16px;background:#f2a541}
+    .tf-list{list-style:none;padding:0;margin:0 0 1.75rem;display:grid;gap:.6rem}
+    .tf-list li{display:flex;gap:.65rem;align-items:flex-start}
+    .tf-list svg{width:20px;height:20px;flex:none;margin-top:.15rem;color:#f2a541}
+    .btn-light{background:#fff;color:var(--tipfair)}
+    .btn-light:hover{background:var(--tipfair-soft)}
+    .btn-outline-light{border-color:rgba(255,255,255,.45);color:#fff}
+    .btn-outline-light:hover{background:rgba(255,255,255,.08)}
+    .tf-preview{background:#fff;color:var(--ink);border-radius:18px;padding:1.25rem;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+    .tf-preview .row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid #efede8;font-size:.93rem}
+    .tf-preview .row:last-child{border-bottom:0}
+    .tf-preview .hd{font-size:.8rem;color:var(--muted);font-weight:600;padding-top:0}
+    .tf-total{background:var(--tipfair);color:#fff;border-radius:12px;padding:.9rem 1rem;margin-bottom:.75rem}
+    .tf-total small{display:block;color:#d5ebe4;font-size:.82rem}
+    .tf-total b{font-size:1.8rem;letter-spacing:-.02em}
+    .role{display:inline-block;font-size:.72rem;font-weight:600;padding:.1rem .5rem;border-radius:999px;margin-left:.4rem}
+    .r-server{background:#e8f0fe;color:#2952a3}.r-bar{background:#fdf0e1;color:#a35b12}.r-busser{background:#e6f6ee;color:#1d7a4c}
+    .product .tf-note{font-size:.75rem;color:var(--muted);text-align:center;margin:.6rem 0 0}
 
-    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.25rem}
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.25rem}
+    .contact-card{background:linear-gradient(180deg,#eff6ff,#fff)}
+    .contact-card p{color:var(--text-soft)}
+    .contact-line{display:flex;align-items:center;gap:.75rem;margin-top:1.5rem;font-weight:600;color:var(--ink)}
+    .contact-line a{color:var(--accent-dark)}
+    .contact-line a:hover{text-decoration:underline}
     form{display:grid;gap:1rem}
-    input,textarea,select{padding:.9rem;border-radius:12px;border:1px solid #cbd5e1}
+    .field{display:grid;gap:.35rem}
+    .field label{font-size:.88rem;font-weight:600;color:#334155}
+    input,textarea,select{width:100%;padding:.85rem .95rem;border-radius:12px;border:1px solid #cbd5e1;font:inherit;font-size:1rem;color:var(--ink);background:#fff}
+    input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+    textarea{min-height:130px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    form .btn{justify-self:start}
 
-    @media(max-width:900px){.hero-grid,.grid-3,.contact-grid,.hero-points{grid-template-columns:1fr}}
+    /* footer */
+    footer{background:#0f172a;color:#cbd5e1;padding:3rem 0 2rem}
+    .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+    footer .brand{color:#fff}
+    footer h4{margin:0 0 .75rem;color:#fff;font-size:.95rem}
+    footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+    footer a:hover{color:#fff;text-decoration:underline}
+    footer p{color:#94a3b8;max-width:36ch;margin-top:1rem}
+    .foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:2.5rem;padding-top:1.25rem;font-size:.88rem;color:#94a3b8}
 
-    .modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15, 23, 42, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
+    @media(max-width:960px){
+      .hero-grid,.grid-3,.contact-grid,.product,.foot-grid{grid-template-columns:1fr}
+      .hero-points{grid-template-columns:1fr}
+      .product{padding:2rem}
+      section{padding:4rem 0}
+      .hero{padding:3.5rem 0}
     }
-
-    .modal.hidden {
-      display: none;
+    @media(max-width:720px){
+      .nav{flex-wrap:wrap;padding:.6rem 0;min-height:0}
+      .nav-links{width:100%;justify-content:space-between;gap:0}
+      .nav-links a:not(.btn){padding:.45rem .55rem;font-size:.9rem}
+      .nav-links .btn{margin-left:auto}
+      .form-row{grid-template-columns:1fr}
+      .hero-actions .btn{flex:1 1 auto}
+      html{scroll-padding-top:120px}
     }
+    @media(max-width:420px){.nav-links .nav-hide{display:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 
-    .modal-content {
-      background: white;
-      padding: 2rem;
-      border-radius: 16px;
-      max-width: 400px;
-      width: 90%;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      border: none;
-      background: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
+    .modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:1rem}
+    .modal.hidden{display:none}
+    .modal-content{background:#fff;padding:2rem;border-radius:18px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2);position:relative}
+    .modal-content .icon{margin:0 auto 1rem;width:48px;height:48px;border-radius:50%;background:#dcfce7;color:#15803d}
+    .modal-close{position:absolute;top:10px;right:12px;border:none;background:none;font-size:1.5rem;cursor:pointer;color:var(--muted);width:40px;height:40px;border-radius:10px}
+    .modal-close:hover{background:#f1f5f9}
   </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="container nav">
-    <div class="brand"><div class="brand-mark">HT</div>Hill Technology Group</div>
-    <div class="nav-links">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">HT</span>Hill Technology Group</a>
+    <nav class="nav-links" aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-      <a href="#contact" class="btn btn-primary">Book Consultation</a>
-    </div>
+      <a href="#process" class="nav-hide">Process</a>
+      <a href="#tipfair">TipFair</a>
+      <a href="#contact" class="nav-hide">Contact</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Book Consultation</a>
+    </nav>
   </div>
 </header>
 
+<main id="top">
 <section class="hero">
   <div class="container hero-grid">
     <div>
@@ -129,9 +192,9 @@
       <p class="hero-subnote">Built for operators who want clarity, speed, and scalable systems.</p>
 
       <div class="hero-points">
-        <div class="hero-chip">📊 Data Clarity</div>
-        <div class="hero-chip">⚙️ Automated Workflows</div>
-        <div class="hero-chip">📈 Operational Scale</div>
+        <div class="hero-chip"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v2M12 10v7M17 6v11"/></svg></span>Data Clarity</div>
+        <div class="hero-chip"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Automated Workflows</div>
+        <div class="hero-chip"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>Operational Scale</div>
       </div>
     </div>
 
@@ -139,9 +202,9 @@
       <h2>Common challenges</h2>
       <p>We focus on fixing the hidden inefficiencies that slow your business down.</p>
       <div class="mini">
-        <div class="stat-card"><strong>Manual work overload</strong><span>Too many repetitive tasks and workarounds.</span></div>
-        <div class="stat-card"><strong>Limited visibility</strong><span>Data exists, but not in a useful or actionable way.</span></div>
-        <div class="stat-card"><strong>Disconnected systems</strong><span>Tools don’t communicate, creating friction.</span></div>
+        <div class="stat-card"><span class="dot" aria-hidden="true"></span><div><strong>Manual work overload</strong><span>Too many repetitive tasks and workarounds.</span></div></div>
+        <div class="stat-card"><span class="dot" aria-hidden="true"></span><div><strong>Limited visibility</strong><span>Data exists, but not in a useful or actionable way.</span></div></div>
+        <div class="stat-card"><span class="dot" aria-hidden="true"></span><div><strong>Disconnected systems</strong><span>Tools don’t communicate, creating friction.</span></div></div>
       </div>
     </div>
   </div>
@@ -150,29 +213,31 @@
 <section id="services">
   <div class="container">
     <div class="section-head">
+      <span class="kicker">Services</span>
       <h2>What we deliver</h2>
       <p>Focused solutions that create measurable improvements in how your business operates.</p>
     </div>
 
     <div class="grid-3">
-      <div class="card"><h3>Analytics & Insights</h3><p>Transform raw business data into clear reporting and actionable decisions.</p></div>
-      <div class="card"><h3>Workflow Design</h3><p>Redesign processes to remove bottlenecks and reduce wasted effort.</p></div>
-      <div class="card"><h3>Automation Systems</h3><p>Implement connected systems that eliminate manual tasks and improve flow.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span><h3>Analytics & Insights</h3><p>Transform raw business data into clear reporting and actionable decisions.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h5a3 3 0 0 1 3 3v6"/></svg></span><h3>Workflow Design</h3><p>Redesign processes to remove bottlenecks and reduce wasted effort.</p></div>
+      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Automation Systems</h3><p>Implement connected systems that eliminate manual tasks and improve flow.</p></div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="container">
     <div class="section-head">
+      <span class="kicker">Results</span>
       <h2>Outcomes</h2>
       <p>Not just better tools—better ways of operating.</p>
     </div>
 
     <div class="grid-3">
-      <div class="card"><h3>Less manual work</h3><p>Free up hours by removing repetitive admin tasks.</p></div>
-      <div class="card"><h3>Clearer decisions</h3><p>Make faster decisions with reliable, visible data.</p></div>
-      <div class="card"><h3>Stronger operations</h3><p>Run your business with systems built to scale.</p></div>
+      <div class="card outcome"><h3>Less manual work</h3><p>Free up hours by removing repetitive admin tasks.</p></div>
+      <div class="card outcome"><h3>Clearer decisions</h3><p>Make faster decisions with reliable, visible data.</p></div>
+      <div class="card outcome"><h3>Stronger operations</h3><p>Run your business with systems built to scale.</p></div>
     </div>
   </div>
 </section>
@@ -180,6 +245,7 @@
 <section id="process">
   <div class="container">
     <div class="section-head">
+      <span class="kicker">Process</span>
       <h2>How we work</h2>
       <p>A focused process designed to deliver results quickly and practically.</p>
     </div>
@@ -192,49 +258,102 @@
   </div>
 </section>
 
+<section id="tipfair" class="alt">
+  <div class="container">
+    <div class="product">
+      <div>
+        <span class="kicker">Our product for restaurants</span>
+        <div class="tf-logo"><span class="tf-mark" aria-hidden="true"></span>TipFair</div>
+        <h2>Tip-outs and tip pools, done right.</h2>
+        <p>TipFair works out every tip-out and tip pool from your timecards and sales, the way your restaurant actually does it. Every employee sees their own share, day by day.</p>
+        <ul class="tf-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Server tip-outs, bar pools and staff who work more than one role</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Set up for you and checked against what you actually paid out</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30-day free trial, no card needed</li>
+        </ul>
+        <div class="hero-actions">
+          <a href="https://tips.hill-technology.com/" class="btn btn-light">Learn about TipFair</a>
+          <a href="https://tips.hill-technology.com/#pricing" class="btn btn-outline-light">See pricing</a>
+        </div>
+      </div>
+      <div class="tf-preview" aria-hidden="true">
+        <div class="tf-total"><small>Tips paid to staff · Dec 2 – Dec 8</small><b>$7,578.11</b></div>
+        <div class="row hd"><span>Name</span><span>Total</span></div>
+        <div class="row"><span>Avery <span class="role r-server">Server</span></span><b>$998.66</b></div>
+        <div class="row"><span>Casey <span class="role r-bar">Bartender</span></span><b>$1,240.16</b></div>
+        <div class="row"><span>Morgan <span class="role r-busser">Busser</span></span><b>$113.56</b></div>
+        <p class="tf-note">Example with made-up data</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="container">
     <div class="section-head">
+      <span class="kicker">Contact</span>
       <h2>Start the conversation</h2>
       <p>Tell us where your operations feel slow, unclear, or inefficient.</p>
     </div>
 
     <div class="contact-grid">
-      <div class="card">
+      <div class="card contact-card">
         <h3>Let’s talk</h3>
         <p>If you’re looking to reduce manual work, improve visibility, or streamline operations, we can help.</p>
-        <p><strong>Email:</strong> support@hill-technology.com</p>
+        <div class="contact-line"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>Email: <a href="mailto:support@hill-technology.com">support@hill-technology.com</a></span></div>
       </div>
 
       <div class="card">
         <form id="contact-form" action="https://formspree.io/f/meevzznr" method="POST">
-          <input type="text" name="name" placeholder="Name" required />
-          <input type="email" name="email" placeholder="Email" required />
-          <select name="focus" required>
-            <option value="">What do you want to improve?</option>
-            <option>Reporting & data</option>
-            <option>Workflow efficiency</option>
-            <option>Automation systems</option>
-          </select>
-          <textarea name="message" placeholder="Tell us about your business" required></textarea>
-          <button class="btn btn-primary">Send Inquiry</button>
+          <div class="form-row">
+            <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="name" placeholder="Name" autocomplete="name" required /></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" placeholder="Email" autocomplete="email" required /></div>
+          </div>
+          <div class="field"><label for="f-focus">What do you want to improve?</label>
+            <select id="f-focus" name="focus" required>
+              <option value="">What do you want to improve?</option>
+              <option>Reporting & data</option>
+              <option>Workflow efficiency</option>
+              <option>Automation systems</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-message">Tell us about your business</label><textarea id="f-message" name="message" placeholder="Tell us about your business" required></textarea></div>
+          <button class="btn btn-primary" type="submit">Send Inquiry</button>
           <input type="hidden" name="_subject" value="New Website Inquiry - Hill Technology Group">
         </form>
       </div>
     </div>
   </div>
 </section>
+</main>
 
-<footer style="text-align:center;padding:2rem;color:#64748b">
-  © <span id="year"></span> Hill Technology Group
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">HT</span>Hill Technology Group</a>
+        <p>Data, automation and operations for businesses that want clarity, speed, and scalable systems.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul><li><a href="https://tips.hill-technology.com/">TipFair</a></li><li><a href="https://tips.hill-technology.com/app/login">TipFair sign in</a></li><li><a href="mailto:support@hill-technology.com">support@hill-technology.com</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="year"></span> Hill Technology Group</div>
+  </div>
 </footer>
 
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 
-<div id="success-modal" class="modal hidden">
+<div id="success-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-content">
-    <button class="modal-close" id="close-modal">&times;</button>
-    <h3>Thank you!</h3>
+    <button class="modal-close" id="close-modal" aria-label="Close">&times;</button>
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <h3 id="modal-title">Thank you!</h3>
     <p>Your message has been sent. We’ll get back to you shortly.</p>
   </div>
 </div>
@@ -249,19 +368,24 @@
 
     const data = new FormData(form);
 
-    const response = await fetch(form.action, {
-      method: form.method,
-      body: data,
-      headers: {
-        'Accept': 'application/json'
-      }
-    });
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
 
-    if (response.ok) {
-      form.reset();
-      modal.classList.remove('hidden');
-    } else {
-      alert("Something went wrong. Please try again.");
+      if (response.ok) {
+        form.reset();
+        modal.classList.remove('hidden');
+        closeBtn.focus();
+      } else {
+        alert("Something went wrong. Please try again, or email support@hill-technology.com.");
+      }
+    } catch (err) {
+      alert("Something went wrong. Please try again, or email support@hill-technology.com.");
     }
   });
 
@@ -274,9 +398,13 @@
       modal.classList.add('hidden');
     }
   });
-</script>
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      modal.classList.add('hidden');
+    }
+  });
+</script>
 
 </body>
 </html>
-
